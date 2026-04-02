@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Priyank Raj</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --dark-romance: #1a0b0b;
+        }
+
+        body {
+            background-color: var(--dark-romance);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-romance { font-family: 'Dancing Script', cursive; }
+        .font-classy { font-family: 'Playfair Display', serif; }
+
+        /* The Big Birthday Box */
+        .hero-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(212, 175, 55, 0.3), transparent 30%);
+            animation: rotate 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            cursor: pointer;
+            background: var(--gold);
+            padding: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .music-control:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="music-control" onclick="toggleMusic()">
+        <span id="music-icon" class="text-xl">🎵</span>
+        <audio id="birthday-song" loop>
+            <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section class="h-screen flex flex-col items-center justify-center text-center px-4">
+        <div class="hero-box max-w-2xl w-full animate-float" data-aos="zoom-in">
+            <h2 class="text-gold text-xl tracking-[0.4em] uppercase mb-4 font-classy">A Special Celebration</h2>
+            <h1 class="text-5xl md:text-7xl font-romance text-white leading-tight gold-glow">
+                Happy Birthday <br> Priyank Raj
+            </h1>
+            <div class="w-24 h-1 bg-gold mx-auto mt-6 rounded-full"></div>
+        </div>
+        
+        <p class="text-lg italic text-gray-300 mt-10 max-w-md font-light" data-aos="fade-up" data-aos-delay="400">
+            To the Class Topper and a truly classy individual. 
+            May your day be as brilliant as your mind.
+        </p>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto glass-card p-10 text-center" data-aos="fade-up">
+            <h3 class="text-3xl font-classy mb-6 text-yellow-500">The Genius of My Life</h3>
+            <p class="text-xl leading-relaxed mb-8 font-light text-gray-200">
+                They say you're the <b>Topper of the Class</b>, but to me, you're the topper of my heart. 
+                Whether it's solving complex problems or just making my day better with your presence, 
+                you do everything with such effortless grace.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-6 py-2 border border-yellow-600 rounded-full text-xs uppercase tracking-[0.2em] bg-yellow-600/10">Brilliant</span>
+                <span class="px-6 py-2 border border-yellow-600 rounded-full text-xs uppercase tracking-[0.2em] bg-yellow-600/10">Elegant</span>
+                <span class="px-6 py-2 border border-yellow-600 rounded-full text-xs uppercase tracking-[0.2em] bg-yellow-600/10">Leader</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-black/40">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+            <div class="glass-card p-8" data-aos="fade-right">
+                <h4 class="text-gold font-bold mb-4 font-classy text-xl italic">The Vision</h4>
+                <p class="text-gray-400">May your future be as bright as your mind. Keep reaching for the stars, Priyank.</p>
+            </div>
+            <div class="glass-card p-8 md:-translate-y-4 border-gold shadow-2xl shadow-gold/10" data-aos="fade-up">
+                <h4 class="text-gold font-bold mb-4 font-classy text-xl italic">The Heart</h4>
+                <p class="text-gray-400">You aren't just smart; you have a heart of gold. Stay exactly as classy as you are.</p>
+            </div>
+            <div class="glass-card p-8" data-aos="fade-left">
+                <h4 class="text-gold font-bold mb-4 font-classy text-xl italic">The Journey</h4>
+                <p class="text-gray-400">Every success you achieve is a testament to your hard work. Happy Birthday, King.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center">
+        <div class="w-16 h-px bg-gray-700 mx-auto mb-6"></div>
+        <p class="text-gray-500 text-sm tracking-widest uppercase mb-2">Happy Birthday Bhai🎂</p>
+        <h3 class="font-romance text-gold text-3xl" data-aos="zoom-in">
+            Made By Prateek  for Priyank Raj
+        </h3>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: true });
+
+        // Confetti Fireworks
+        window.addEventListener('load', () => {
+            const end = Date.now() + (5 * 1000);
+            const colors = ['#D4AF37', '#ffffff', '#4a0b0b'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+
+        const audio = document.getElementById('birthday-song');
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                document.getElementById('music-icon').innerText = '⏸️';
+            } else {
+                audio.pause();
+                document.getElementById('music-icon').innerText = '🎵';
+            }
+        }
+
+        // Particle Background
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 120; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
